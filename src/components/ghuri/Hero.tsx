@@ -4,6 +4,7 @@ import { useRef } from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -19,6 +20,7 @@ const LINES = ["Bill it.", "Get paid.", "Go fly."];
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef);
   const reduced = useReducedMotion();
   const pointerActive = useRef(false);
 
@@ -28,8 +30,9 @@ export function Hero() {
   const sy = useSpring(py, { stiffness: 120, damping: 16, mass: 0.6 });
 
   // Without a pointer the card keeps drifting, so the foil still shimmers on a silent recording.
+  // Pauses when scrolled offscreen to avoid idle frame work.
   useAnimationFrame((t) => {
-    if (reduced || pointerActive.current) return;
+    if (!inView || reduced || pointerActive.current) return;
     px.set(Math.sin(t / 1500) * 0.22);
     py.set(Math.cos(t / 2100) * 0.14);
   });

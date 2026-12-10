@@ -23,13 +23,13 @@ export function HoloCard({ px, py, className = "" }: { px: MotionValue<number>; 
     <div className={`relative [perspective:1300px] ${className}`}>
       <motion.div
         aria-hidden="true"
-        className="absolute -bottom-12 left-[12%] h-10 w-[76%] rounded-[50%] bg-ink opacity-30 blur-xl"
+        className="absolute -bottom-12 left-[12%] h-10 w-[76%] rounded-[50%] bg-ink opacity-30 blur-xl will-change-transform"
         style={{ x: shadowX }}
       />
       <motion.div
         role="img"
         aria-label="Ghuri holographic debit card"
-        className="relative aspect-[1.586] w-full overflow-hidden rounded-[6%/9.5%] shadow-[0_30px_60px_-20px_rgba(27,23,19,0.55)] [transform-style:preserve-3d]"
+        className="relative aspect-[1.586] w-full overflow-hidden rounded-[6%/9.5%] shadow-[0_30px_60px_-20px_rgba(27,23,19,0.55)] will-change-transform [transform-style:preserve-3d]"
         style={{ rotateX, rotateY }}
       >
         <motion.div className="gh-foil absolute inset-0" style={{ filter: hueFilter }} />

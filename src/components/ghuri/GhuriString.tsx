@@ -55,18 +55,22 @@ export function GhuriString({ rootRef }: { rootRef: RefObject<HTMLDivElement | n
 
   const update = (scroll: number) => {
     const path = pathRef.current;
-    if (!path || !samples.current.length) return;
-    const target = reduced ? Infinity : scroll + window.innerHeight * 0.72;
     const list = samples.current;
+    if (!geo || !path || !list.length) return;
+    const target = reduced ? Infinity : scroll + window.innerHeight * 0.72;
     let hit = list[list.length - 1];
-    for (let i = 1; i < list.length; i++) {
-      if (list[i].y >= target) {
-        const p = list[i - 1];
-        const q = list[i];
-        const t = (target - p.y) / Math.max(1, q.y - p.y);
-        hit = { len: p.len + (q.len - p.len) * t, x: p.x + (q.x - p.x) * t, y: target };
-        break;
+    if (target < hit.y) {
+      let lo = 1;
+      let hi = list.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (list[mid].y < target) lo = mid + 1;
+        else hi = mid;
       }
+      const p = list[lo - 1];
+      const q = list[lo];
+      const t = (target - p.y) / Math.max(1, q.y - p.y);
+      hit = { len: p.len + (q.len - p.len) * t, x: p.x + (q.x - p.x) * t, y: target };
     }
     path.style.strokeDashoffset = String(total.current - hit.len);
     bowRef.current?.setAttribute("transform", `translate(${hit.x} ${hit.y})`);

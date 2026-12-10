@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { formatMoney, taxAside, taxFill, taxRateFor, TAX_INCOME_MAX, TAX_INCOME_MIN } from "@/lib/money";
 import { seeded } from "./data";
@@ -20,6 +20,13 @@ export function TaxPot() {
   const liquidY = useTransform(level, (v) => `${(1 - v) * 100}%`);
   // Liquid sloshes: a fast drag tilts the surface, then it settles.
   const slosh = useSpring(0, { stiffness: 120, damping: 6 });
+  const sloshTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (sloshTimer.current !== null) window.clearTimeout(sloshTimer.current);
+    };
+  }, []);
 
   const bubbles = useMemo(() => {
     const rand = seeded(11);
@@ -71,8 +78,11 @@ export function TaxPot() {
                 value={income}
                 onChange={(e) => {
                   const next = Number(e.target.value);
-                  if (!reduced) slosh.set(Math.max(-9, Math.min(9, (next - income) / 60000)));
-                  window.setTimeout(() => slosh.set(0), 60);
+                  if (!reduced) {
+                    slosh.set(Math.max(-9, Math.min(9, (next - income) / 60000)));
+                    if (sloshTimer.current !== null) window.clearTimeout(sloshTimer.current);
+                    sloshTimer.current = window.setTimeout(() => slosh.set(0), 60);
+                  }
                   setIncome(next);
                 }}
                 className="gh-range mt-5 w-full"
