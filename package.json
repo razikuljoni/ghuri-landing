@@ -4,12 +4,17 @@
   "private": true,
   "description": "Ghuri — demo landing page for a money app for Bangladeshi freelancers. Next.js rebuild inspired by the Kite Astro template (MIT). Not a real financial product.",
   "license": "MIT",
+  "homepage": "https://ghuri-landing.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/razikuljoni/ghuri-landing.git"
+  },
   "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "TZ=UTC vitest run",
     "test:e2e": "playwright test"

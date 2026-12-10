@@ -1,5 +1,7 @@
 # Ghuri — The money app for Bangladeshi freelancers (demo landing)
 
+**Live demo:** [ghuri-landing.vercel.app](https://ghuri-landing.vercel.app)
+
 A full landing page rebuilt from the Kite Astro template (MIT) in the author’s own stack, under a new
 name, with a new angle and design tokens. Not a copy: new brand, new copy, new palette, new currency
 angle, rebuilt components in Next.js.
@@ -14,7 +16,7 @@ pnpm install
 pnpm dev        # http://localhost:3000
 pnpm build      # production build
 pnpm start      # serve the production build
-pnpm typecheck  # tsc --noEmit
+pnpm typecheck  # next typegen && tsc --noEmit
 pnpm lint       # eslint
 pnpm test       # Vitest unit tests
 pnpm test:e2e   # Playwright (desktop + 360px mobile, axe)
@@ -27,7 +29,7 @@ Node ≥ 22 (`pnpm` 10). No environment variables are required to run locally.
 1. Push this repository to GitHub and import it in [Vercel](https://vercel.com/new) (Framework Preset: **Next.js**).
 2. Vercel auto-detects `pnpm-lock.yaml` and runs `pnpm build`.
 3. **Environment variables** (optional — see `.env.example`):
-   - `NEXT_PUBLIC_SITE_URL`: canonical URL for metadata, `/sitemap.xml`, and `/robots.txt`. If unset on Vercel, `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` is used automatically (falling back to `https://ghuri.app` locally).
+   - `NEXT_PUBLIC_SITE_URL`: canonical URL for metadata, `/sitemap.xml`, and `/robots.txt`. If unset on Vercel, `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` is used automatically (falling back to `https://ghuri-landing.vercel.app` locally).
 
 ## Stack
 
@@ -113,6 +115,8 @@ src/
                   data.ts (content), ui.tsx (Motion helpers, marks),
                   Nav, Hero, HoloCard, GhuriString, InvoiceDemo, Currency,
                   TaxPot, PhoneTour, StickerWall, Pricing, Faq, Footer
-  lib/            money.ts (conversion, tax, pricing — pure, unit-tested)
+  lib/            money.ts (conversion, tax, pricing — pure, unit-tested),
+                  site.ts (canonical URL resolution)
 e2e/              smoke.spec.ts (Playwright desktop + mobile, axe)
+.github/          workflows/ci.yml (typecheck, lint, unit tests, build)
 ```
