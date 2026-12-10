@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fff6e9;
+  --color-ink: #1b1713;
+  --color-mango: #ffc531;
+  --color-mango-deep: #e8a90c;
+  --color-leaf: #2e9e5b;
+  --color-leaf-soft: #ddf3e4;
+  --color-lilac: #c6b0ff;
+  --color-lilac-soft: #ece3ff;
+  --color-pink: #ff9cc5;
+  --color-pink-soft: #ffe0ee;
+  --color-sky: #7dd3fc;
+  --color-sky-soft: #ddf2fe;
+
+  --font-sans: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-titan), var(--font-gabarito), ui-sans-serif, sans-serif;
+  --font-bengali: var(--font-hind), var(--font-gabarito), ui-sans-serif, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-mango);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.gh-sticker {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 4px 5px 0 var(--color-ink);
+}
+
+.gh-sticker-sm {
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.gh-btn {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 0 5px 0 var(--color-ink);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s;
+}
+.gh-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--color-ink);
+}
+.gh-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--color-ink);
+}
+
+.gh-wave {
+  animation: gh-wave var(--dur, 6s) linear infinite;
+  will-change: transform;
+}
+@keyframes gh-wave {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gh-spin {
+  animation: gh-spin 16s linear infinite;
+}
+@keyframes gh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gh-bob {
+  animation: gh-bob var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes gh-bob {
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(var(--tilt, 2deg));
+  }
+}
+
+.gh-rise {
+  animation: gh-rise var(--dur, 4s) ease-in var(--delay, 0s) infinite;
+}
+@keyframes gh-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, -220px, 0);
+    opacity: 0;
+  }
+}
+
+.gh-digit {
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1.04);
+  will-change: transform;
+}
+
+.gh-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 18%, transparent) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.gh-screen {
+  container-type: inline-size;
+}
+
+.gh-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  border-radius: 999px;
+  border: 2.5px solid var(--color-ink);
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--color-ink) var(--pct), var(--color-paper) var(--pct));
+}
+.gh-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--color-mango);
+  border: 3px solid var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gh-range::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--color-mango);
+  border: 3px solid var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-ink);
+}
+.gh-range:hover::-webkit-slider-thumb,
+.gh-range:active::-webkit-slider-thumb {
+  transform: scale(1.15) rotate(8deg);
+}
+.gh-range:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 5px;
+}
+
+/* Holo foil: pure CSS gradients, no images. */
+.gh-foil {
+  background:
+    conic-gradient(from 210deg at 30% 20%, #ff9cc5, #ffc531, #7dd3fc, #2e9e5b, #c6b0ff, #ff9cc5),
+    linear-gradient(135deg, #fff6e9, #ffc531 45%, #c6b0ff 80%);
+  background-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gh-wave,
+  .gh-spin,
+  .gh-bob,
+  .gh-rise {
+    animation: none !important;
+  }
+  .gh-digit {
+    transition: none !important;
+  }
+}
